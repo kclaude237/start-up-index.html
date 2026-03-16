@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Light Bakehouse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Color Palette & Variables */
+        :root {
+            --bg-color: #FAF6F0; /* Warm linen white */
+            --text-main: #2C241B; /* Deep espresso */
+            --accent-color: #C86B3C; /* Terracotta / Baked crust */
+            --secondary-bg: #EAE0D5; /* Dough / Wheat */
+            --white: #FFFFFF;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 36, 27, 0.7), rgba(44, 36, 27, 0.4)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--bg-color);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--secondary-bg);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            transition: background 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #A6552B;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Story / About Section */
+        .story-section {
+            padding: 6rem 5%;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .story-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #4A3F35;
+        }
+
+        .story-section p.highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-main);
+            margin-top: 2rem;
+        }
+
+        /* Mission & Vision Grid */
+        .core-values {
+            background-color: var(--secondary-bg);
+            padding: 6rem 5%;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: var(--bg-color);
+            padding: 3rem;
+            border-top: 4px solid var(--accent-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .value-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        /* Menu Highlights Section */
+        .menu-section {
+            padding: 6rem 5%;
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .menu-intro {
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            color: #4A3F35;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .menu-item h4 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item .target {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        .menu-item p {
+            font-size: 0.95rem;
+            color: #665A4F;
+        }
+
+        /* Final Call to Action */
+        .cta-section {
+            background-color: var(--text-main);
+            color: var(--secondary-bg);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--bg-color);
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1A1510;
+            color: #998B7D;
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .grid-container { grid-template-columns: 1fr; gap: 2rem; }
+            .story-section, .menu-section, .core-values { padding: 4rem 5%; }
+            .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">First Light Bakehouse</div>
+    </nav>
+
+    <header class="hero">
+        <h1>First Light Bakehouse</h1>
+        <p>Handcrafted at the break of day.</p>
+        <a href="#menu" class="btn">See What's Baking</a>
+    </header>
+
+    <section id="about" class="story-section">
+        <h2 class="section-title">Our Story</h2>
+        <p>At First Light Bakehouse, we believe the best conversations happen over a warm pastry and a fresh cup of coffee. To us, baking is about more than just flour and water—it’s about the traditions we share and the memories we make in our rural town.</p>
+        <p>We built this bakery to be a place where the morning chatter is as warm as the ovens. Whether you’re a fifth-generation local sharing stories of the old days, a farmer fueling up before sunrise, or a traveler just passing through, our doors are open.</p>
+        <p class="highlight">"Stop by, pull up a chair, and stay a while. Your story is part of ours."</p>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">From the Ovens</h2>
+        <p class="menu-intro">Every item we bake serves a purpose for the people we love. Here is a taste of our daily rhythm, baked fresh from first light to last bite.</p>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <span class="target">The Early Worker</span>
+                <h4>The "First Light" Burrito</h4>
+                <p>Heavy-duty, protein-packed breakfast burritos ready at 5:00 AM. Grab it, pair it with our 20oz dark roast, and conquer your day.</p>
+            </div>
+            <div class="menu-item">
+                <span class="target">The Family Table</span>
+                <h4>Classic Country Sourdough</h4>
+                <p>A crusty, hearty loaf naturally leavened over 24 hours. Preservative-free, wholesome, and perfect for the Sunday dinner table.</p>
+            </div>
+            <div class="menu-item">
+                <span class="target">The Weekend Explorer</span>
+                <h4>Rustic Berry Tart</h4>
+                <p>A flaky, butter-rich pastry filled with seasonal berries sourced directly from neighboring farms. A true slice of local history.</p>
+            </div>
+            <div class="menu-item">
+                <span class="target">The Social Hour</span>
+                <h4>Traditional Scones & Jam</h4>
+                <p>Soft, crumbly scones served alongside our house-made preserves. Best enjoyed slowly with a pot of tea and a good friend.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="core-values">
+        <div class="grid-container">
+            <div class="value-card">
+                <h3>Our Mission</h3>
+                <p>To warm up our town’s mornings with fresh ovens, honest local ingredients, and friendly faces. We are dedicated to feeding our neighbors like family, providing real fuel for a hard day's work, and baking the simple joys our community deserves.</p>
+            </div>
+            <div class="value-card">
+                <h3>Our Vision</h3>
+                <p>To be the undeniable heartbeat of our rural community—a comfortable third place where every slice tells a story, every neighbor has a seat at the table, and strangers become friends over the simple act of breaking bread.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to break bread with us?</h2>
+        <p>Whether you need to secure your weekend loaf or cater your next local event, we've got the ovens running.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn">Pre-Order Your Loaf</a>
+            <a href="#" class="btn btn-outline">Get Directions & Hours</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 First Light Bakehouse. All rights reserved.</p>
+        <p>Proudly baking for our community.</p>
+    </footer>
+
+</body>
+</html>
